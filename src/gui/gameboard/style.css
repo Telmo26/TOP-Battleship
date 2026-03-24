@@ -1,0 +1,20 @@
+.gameboard {
+    --cell-size: calc(100% / 10);
+
+    display: grid;
+    grid-template: repeat(10, 1fr) / repeat(10, 1fr);
+    width: 80%;
+    aspect-ratio: 1 / 1;
+    background:
+        linear-gradient(to right, #ccc 1px, transparent 1px),
+        linear-gradient(to bottom, #ccc 1px, transparent 1px);
+
+    background-size: var(--cell-size) var(--cell-size);
+    border: 1px solid black;
+}
+
+.ship {
+    background-color: red;
+    margin: 0.3rem;
+    border-radius: 2rem;
+}
