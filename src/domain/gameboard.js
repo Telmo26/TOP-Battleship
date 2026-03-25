@@ -25,20 +25,24 @@ export class Gameboard {
         if (this.missedShots.some((shot) => shot[0] === x && shot[1] === y) ||
             this.successfulShots.some((shot) => shot[0] === x && shot[1] === y)) 
         {
-            return;
+            return false;
         }
 
         const ship = this.ships.find((ship) => {
             let endCoordinates = ship.endCoordinates();
-            return x >= ship.x && x < endCoordinates[0] && 
-                   y >= ship.y && y < endCoordinates[1];
+            return x >= ship.x && x <= endCoordinates[0] && 
+                   y >= ship.y && y <= endCoordinates[1];
         })
 
         if (ship) {
             this.successfulShots.push([x, y]);
             ship.hit();
         }
-        else this.missedShots.push([x, y]);
+        else {
+          this.missedShots.push([x, y]);
+        }
+
+        return true;
     }
 
     allShipsSunk() {

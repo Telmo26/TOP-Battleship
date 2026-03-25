@@ -5,10 +5,13 @@
 }
 
 #content {
-    display: grid;
-    grid-template-columns: 3fr 2fr 3fr;
     width: 100vw;
     height: 100vh;
+}
+
+#content.game {
+    display: grid;
+    grid-template-columns: 3fr 2fr 3fr;
 }
 
 #left,
@@ -16,6 +19,14 @@
 #right {
     display: grid;
     place-items: center;
+    grid-template-rows: 1fr 3fr 1fr;
     width: 100%;
     height: 100vh;
+}
+
+#content.setup {
+    display: grid;
+    grid-template: min-content 1fr / 1fr 1fr;
+
+    place-items: center;
 }

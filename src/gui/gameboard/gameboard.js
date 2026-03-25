@@ -31,3 +31,30 @@ function computePosition(shipDiv, ship) {
 
     shipDiv.style.gridArea = `${startY} / ${startX} / ${endY} / ${endX}`;
 }
+
+export function hiddenGameboard(player, clickCallback) {
+    const gameboard = document.createElement("div");
+    gameboard.classList.add("gameboard");
+
+    gameboard.addEventListener("click", (e) => {
+        const tileSize = gameboard.clientHeight / 10;
+
+        const x = Math.floor(e.offsetX / tileSize);
+        const y = Math.floor(e.offsetY / tileSize);
+
+        clickCallback(x, y);
+    })
+    
+    for (let shot of player.shots) {
+        const div = document.createElement("div");
+        div.classList.add("shot");
+        div.style.backgroundColor = shot.success ? "red" : "grey";
+
+        div.style.gridRow = shot.y + 1;
+        div.style.gridColumn = shot.x + 1;
+        
+        gameboard.appendChild(div);
+    }
+
+    return gameboard;
+}

@@ -27,7 +27,7 @@ export class Ship {
 
     endCoordinates() {
         let offset;
-        const size = this.#length-1;
+        const size = this.#length - 1;
         switch (this.#direction) {
             case "right": 
                 offset = [size, 0];

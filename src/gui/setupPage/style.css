@@ -1,0 +1,41 @@
+.ships {
+    width: 80%;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template: repeat(6, 1fr) / repeat(10, 1fr);
+}
+
+.ships > div {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    height: 100%;
+    width: 100%;
+    place-items: center;
+    border: 1px solid black;
+}
+
+.ships > div:nth-child(4) {
+    grid-row: span 2;
+}
+
+div.ship {
+    height: 50%;
+}
+
+div.carrier {
+    grid-column: span 5;
+}
+
+div.battleship {
+    grid-column: span 4;
+}
+
+div.destroyer,
+div.submarine {
+    grid-column: span 3;
+}
+
+div.patrol-boat {
+    grid-column: span 2;
+}
