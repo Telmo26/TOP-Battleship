@@ -1,15 +1,15 @@
 export class Ship {
     #x;
     #y;
-    #direction;
+    #orientation;
     #length;
     #hits;
     #sunk;
 
-    constructor(x, y, direction, length) {
+    constructor(x, y, orientation, length) {
         this.#x = x;
         this.#y = y;
-        this.#direction = direction;
+        this.#orientation = orientation;
         this.#length = length;
         this.#hits = 0;this.#sunk = false;
     }
@@ -28,7 +28,7 @@ export class Ship {
     endCoordinates() {
         let offset;
         const size = this.#length - 1;
-        switch (this.#direction) {
+        switch (this.#orientation) {
             case "right": 
                 offset = [size, 0];
                 break;
@@ -62,7 +62,7 @@ export class Ship {
         return this.#y
     }
 
-    get direction() {
-        return this.#direction
+    get orientation() {
+        return this.#orientation
     }
 }

@@ -29,9 +29,9 @@ export class Game {
         return player.receiveAttack(x, y);
     }
 
-    placeShip(x, y, direction, length) {
+    placeShip(x, y, orientation, length) {
         const player = this.players[this.#turn];
-        player.addShip(x, y, direction, length);
+        player.addShip(x, y, orientation, length);
     }
 
     switchTurn() {

@@ -8,8 +8,8 @@ export class Player {
         this.#type = type;
     }
 
-    addShip(x, y, direction, length) {
-        this.gameboard.placeShip(x, y, direction, length);
+    addShip(x, y, orientation, length) {
+        this.gameboard.placeShip(x, y, orientation, length);
     }
 
     receiveAttack(x, y) {

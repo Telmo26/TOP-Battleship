@@ -9,27 +9,27 @@ export function setupPage() {
     const carrier = document.createElement("div");
     carrier.id = "carrier";
     carrier.classList.add("ship", "carrier");
-    carrier.length = 5;
+    carrier.dataset.length = 5;
 
     const battleship = document.createElement("div");
     battleship.id = "battleship";
     battleship.classList.add("ship", "battleship")
-    battleship.length = 4;
+    battleship.dataset.length = 4;
 
     const destroyer = document.createElement("div");
     destroyer.id = "destroyer";
     destroyer.classList.add("ship", "destroyer");
-    destroyer.length = 3;
+    destroyer.dataset.length = 3;
 
     const submarine = document.createElement("div");
-    submarine.id = "submmarine";
+    submarine.id = "submarine";
     submarine.classList.add("ship", "submarine");
-    submarine.length = 3;
+    submarine.dataset.length = 3;
 
     const patrolBoat = document.createElement("div");
     patrolBoat.id = "patrol-boat";
     patrolBoat.classList.add("ship", "patrol-boat");
-    patrolBoat.length = 2
+    patrolBoat.dataset.length = 2
 
     const shipList = [carrier, battleship, destroyer, submarine, patrolBoat]
 
@@ -57,7 +57,7 @@ export function setupPage() {
 
         ship.addEventListener("drop", (e) => e.stopPropagation())
 
-        ship.setAttribute("orientation", "right");
+        ship.dataset.orientation = "right";
     }
 
     ships.append(...shipList);

@@ -5,8 +5,8 @@ export class Gameboard {
     missedShots = [];
     successfulShots = [];
 
-    placeShip(x, y, direction, length) {
-        const newShip = new Ship(x, y, direction, length);
+    placeShip(x, y, orientation, length) {
+        const newShip = new Ship(x, y, orientation, length);
         const endCoordinates = newShip.endCoordinates();
 
         if (x < 0 || x > 9 || endCoordinates[0] < 0 ||endCoordinates[0] > 9 || 
@@ -15,7 +15,7 @@ export class Gameboard {
         }
 
         if (this.ships.some((ship) => shipsOverlap(ship, newShip))) {
-            throw new Error(`Ship collision when attempting to add Ship(${x}, ${y}, ${direction}, ${length})`)
+            throw new Error(`Ship collision when attempting to add Ship(${x}, ${y}, ${orientation}, ${length})`)
         }
 
         this.ships.push(newShip);

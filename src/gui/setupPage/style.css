@@ -1,32 +1,76 @@
+#setup-container {
+    height: max-content;
+
+    display: grid;
+    grid-template: min-content min-content / 1fr 1fr;
+
+    justify-items: center;
+    align-items: center;
+    gap: 2rem 0px;
+
+    padding: 2rem;
+    background-color: var(--transparent-gray);
+    border-radius: 3rem;
+
+    box-shadow: var(--big-shadow);
+}
+
+#setup-container > h1 {
+    color: white;
+}
+
+#setup-container > button {
+    font-size: 1.7rem;
+    border: none;
+    padding: 0.5rem 1rem;
+    background-color: var(--main-blue);
+    color: white;
+    border-radius: 2rem;
+    box-shadow: var(--big-shadow);
+}
+
 #ships {
     width: 80%;
     aspect-ratio: 1 / 1;
     display: grid;
     grid-template: repeat(10, 1fr) / repeat(10, 1fr);
+    place-items: center;
 }
 
 div.ship {
+    position: relative;
     height: 100%;
+    width: 100%;
+    border-radius: 2rem;
+    container-type: size;
 }
 
-div.carrier {
-    grid-area: 1 / 1 / span 1 / span 5;
+div.ship::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    
+    /* Default: Width maps to parent width, height maps to parent height */
+    width: 100cqw;
+    height: 100cqh;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 2rem;
 }
 
-div.battleship {
-    grid-area: 3 / 1 / span 1 / span 4;
-}
+div.carrier     { grid-area: 1 / 1 / span 1 / span 5; }
+div.battleship  { grid-area: 3 / 1 / span 1 / span 4; }
+div.destroyer   { grid-area: 5 / 1 / span 1 / span 3; }
+div.submarine   { grid-area: 7 / 1 / span 1 / span 3; }
+div.patrol-boat { grid-area: 9 / 1 / span 1 / span 2; }
 
-div.destroyer {
-    grid-area: 5 / 1 / span 1 / span 3;
-}
-div.submarine {
-    grid-area: 7 / 1 / span 1 / span 3;
-}
-
-div.patrol-boat {
-    grid-area: 9 / 1 / span 1 / span 2;
-}
+div.carrier::before     { background-image: url("../../assets/ships/carrier.jpg"); }
+div.battleship::before  { background-image: url("../../assets/ships/battleship.jpg"); }
+div.destroyer::before   { background-image: url("../../assets/ships/destroyer.jpg"); }
+div.submarine::before   { background-image: url("../../assets/ships/submarine.jpg"); }
+div.patrol-boat::before { background-image: url("../../assets/ships/patrol-boat.jpg"); }
 
 .ship.selected {
     outline: 2px solid black;

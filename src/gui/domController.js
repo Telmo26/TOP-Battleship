@@ -47,7 +47,10 @@ export const DOMController = new class {
             this.refresh();
         });
 
-        content.appendChild(selector);
+        const title = document.createElement("h1");
+        title.textContent = "Play Battleship !"
+
+        content.append(title, selector);
     }
 
     #displaySetup() {
@@ -60,14 +63,21 @@ export const DOMController = new class {
         const setup = (player, content) => {
             if (player.type === "computer") {
                 player.generateShips();
+
+                const playerBoard = this.#playerBoards[this.#playerIndex];
+                playerBoard.generateShips();
+
                 this.#playerIndex += 1;
                 return this.refresh();
             } else {
+                const container = document.createElement("div");
+                container.id = "setup-container"
+
                 const header = document.createElement("h1");
                 header.textContent = `Setting up player ${this.#playerIndex+1}`;
 
                 const button = document.createElement("button");
-                button.textContent = "Next";
+                button.textContent = "Start Game!";
 
                 const playerBoard = this.#playerBoards[this.#playerIndex];
 
@@ -85,7 +95,11 @@ export const DOMController = new class {
                 const board = playerBoard.render();
                 const ships = setupPage(player);
 
-                content.append(header, button, board, ships);
+                const helpMessage = document.createElement("p");
+                helpMessage.textContent = "TIP! You can click on a ship and press R to rotate it";
+
+                container.append(header, button, board, ships, helpMessage);
+                content.appendChild(container);
             }
         }
 
@@ -99,19 +113,19 @@ export const DOMController = new class {
 
     #displayGame() {
         const content = document.getElementById("content");
-        content.innerHTML = `
-        <div id="left"></div>
-        <div id="middle"></div>
-        <div id="right"></div>
-        `;
-        content.classList = ["game"];
+        content.innerHTML = "";
+
+        const gameContainer = document.createElement("div")
+        gameContainer.id = "game-container";
+
+        content.appendChild(gameContainer);
         
         const turn = this.#game.turn;
-        const nextTurn = (turn + 1) % 2;
+        const nextTurn = 1 - turn;
         const playerBoard = this.#playerBoards[turn];
+        const opponentBoard = this.#playerBoards[nextTurn];
 
         const player = this.#game.players[turn];
-        const opponent = this.#game.players[nextTurn];
 
         if (player.type === "computer") {
             this.#game.computerAttack();
@@ -119,32 +133,24 @@ export const DOMController = new class {
             return this.refresh();
         }
 
-        const left = document.getElementById("left");
-        const middle = document.getElementById("middle");
-        const right = document.getElementById("right");
-
-        const turnHeader = document.createElement("h2");
-        turnHeader.textContent = `Player ${turn+1}'s turn`;
-        middle.appendChild(turnHeader);
-
         const leftTitle = document.createElement("h2");
         leftTitle.textContent = `Player 1 (${this.#game.players[0].type})`;
         const rightTitle = document.createElement("h2");
         rightTitle.textContent = `Player 2 (${this.#game.players[1].type})`
 
-        left.appendChild(leftTitle);
-        right.appendChild(rightTitle);
+        gameContainer.appendChild(leftTitle);
+        gameContainer.appendChild(rightTitle);
 
-        const activeDiv = turn === 0 ? left : right;
-        const inactiveDiv = turn === 0 ? right : left;
-
-        activeDiv.appendChild(playerBoard.render());
-        inactiveDiv.appendChild(hiddenGameboard(opponent, (x, y) => {
+        const activeBoard = playerBoard.render();
+        const inactiveBoard = opponentBoard.renderHidden((x, y) => {
             if (this.#game.attack(x, y)) {
                 this.#game.switchTurn();
                 this.refresh();
             }
-        }));
+        });
+
+        if (turn === 0) gameContainer.append(activeBoard, inactiveBoard)
+        else gameContainer.append(inactiveBoard, activeBoard)
     }
 
     #gameOver() {

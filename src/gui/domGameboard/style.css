@@ -7,17 +7,33 @@
     aspect-ratio: 1 / 1;
     background:
         linear-gradient(to right, #ccc 1px, transparent 1px),
-        linear-gradient(to bottom, #ccc 1px, transparent 1px);
+        linear-gradient(to bottom, #ccc 1px, transparent 1px),
+        white;
 
     background-size: var(--cell-size) var(--cell-size);
     border: 1px solid black;
 }
 
-.ship {
-    background-color: red;
-    border-radius: 2rem;
-    width: 100%;
-    height: 100%;
+.ship[data-orientation="right"]::before { 
+    transform: translate(-50%, -50%) rotate(0deg); 
+}
+.ship[data-orientation="left"]::before { 
+    transform: translate(-50%, -50%) rotate(180deg); 
+}
+
+/* 4. Vertical Orientations - The Magic Trick */
+.ship[data-orientation="up"]::before,
+.ship[data-orientation="down"]::before {
+    /* SWAP the dimensions: Width takes parent's height, Height takes parent's width */
+    width: 100cqh; 
+    height: 100cqw;
+}
+
+.ship[data-orientation="up"]::before { 
+    transform: translate(-50%, -50%) rotate(-90deg); 
+}
+.ship[data-orientation="down"]::before { 
+    transform: translate(-50%, -50%) rotate(90deg); 
 }
 
 .ship:focus-within {
@@ -28,4 +44,11 @@
     margin: 25%;
     border-radius: 50%;
     pointer-events: none;
+    z-index: 1;
+}
+
+#game-container {
+    display: grid;
+    grid-template: min-content 3fr / 1fr 1fr;
+    place-items: center;
 }

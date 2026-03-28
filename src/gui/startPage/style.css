@@ -1,6 +1,15 @@
+.selection h1 {
+    padding: 2rem 3rem;
+    font-size: 4rem;
+    margin-top: 2rem;
+    background-color: var(--transparent-gray);
+    border-radius: 3rem;
+    box-shadow: var(--big-shadow);
+}
+
+
 .selector {
     width: fit-content;
-    margin: auto;
 }
 
 .selector form {
@@ -10,17 +19,17 @@
     gap: 20px;
 
     padding: 2rem;
-    background-color: magenta;
+    background-color: var(--main-blue, blue);
     border-radius: 3rem;
     width: fit-content;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--big-shadow);
 }
 
 .selector form > h3 {
-    background-color: orange;
+    background-color: lightblue;
     padding: 0.5rem;
     border-radius: 1rem;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--light-shadow);
 }
 
 .selector form > div {
@@ -28,7 +37,7 @@
     grid-template: 1fr 1fr / repeat(2, min-content);
     grid-row: 2;
     place-items: center;
-    gap: 0px 0.5rem;
+    gap: 0.2rem 0.5rem;
 }
 
 .selector form > button {
@@ -36,17 +45,21 @@
     grid-row: 3;
     width: fit-content;
 
-    background-color: orange;
+    background-color: lightblue;
     padding: 0.5rem;
     border-radius: 1rem;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--light-shadow);
     border: none;
 }
 
 .selector form > button:active {
-    background-color: rgb(192, 125, 0);
+    background-color: var(--main-blue);
 }
 
 .selector form > button:hover {
     cursor: pointer;
+}
+
+.selector form label {
+    color: white;
 }
