@@ -14,8 +14,17 @@ export class Game {
         this.players.push(new Player(player1), new Player(player2));
     }
 
+    computerAttack() {
+        let x = Math.floor(Math.random() * 10);
+        let y = Math.floor(Math.random() * 10);
+        while (!this.attack(x, y)) {
+            x = Math.floor(Math.random() * 10);
+            y = Math.floor(Math.random() * 10);
+        }
+    }
+
     attack(x, y) {
-        const victim = this.#turn === 0 ? 1 : 0;
+        const victim = 1 - this.#turn;
         const player = this.players[victim];
         return player.receiveAttack(x, y);
     }
@@ -26,7 +35,7 @@ export class Game {
     }
 
     switchTurn() {
-        this.#turn = this.#turn === 0 ? 1 : 0;
+        this.#turn = 1 - this.#turn;
     }
 
     isOver() {

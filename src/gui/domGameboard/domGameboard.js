@@ -42,6 +42,14 @@ export class DOMGameboard {
             gameboard.appendChild(shipDiv);
         }
 
+        for (let shot of this.#player.missedShots) {
+            gameboard.appendChild(marker(shot, "grey"));
+        }
+
+        for (let shot of this.#player.successfulShots) {
+            gameboard.appendChild(marker(shot, "orange"));
+        }
+
         gameboard.addEventListener("drop", (e) => {
             e.preventDefault();
             const data = JSON.parse(e.dataTransfer.getData("text/plain"));

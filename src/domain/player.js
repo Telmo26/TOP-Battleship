@@ -20,6 +20,26 @@ export class Player {
         return this.gameboard.allShipsSunk();
     }
 
+    generateShips() {
+        const lengths = [5, 4, 3, 3, 2];
+        const orientations = ["right", "down", "left", "up"];
+
+        for (let length of lengths) {
+            while (true) {
+                const x = Math.floor(Math.random() * 10);
+                const y = Math.floor(Math.random() * 10);
+                const orientation = orientations[Math.floor((Math.random() * 4))];
+
+                try {
+                    this.gameboard.placeShip(x, y, orientation, length);
+                    break;
+                } catch (e) {
+                    continue;
+                }
+            }
+        }
+    }
+
     get ships() {
         return this.gameboard.ships
     }

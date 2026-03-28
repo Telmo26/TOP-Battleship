@@ -59,6 +59,7 @@ export const DOMController = new class {
 
         const setup = (player, content) => {
             if (player.type === "computer") {
+                player.generateShips();
                 this.#playerIndex += 1;
                 return this.refresh();
             } else {
@@ -108,7 +109,15 @@ export const DOMController = new class {
         const turn = this.#game.turn;
         const nextTurn = (turn + 1) % 2;
         const playerBoard = this.#playerBoards[turn];
+
+        const player = this.#game.players[turn];
         const opponent = this.#game.players[nextTurn];
+
+        if (player.type === "computer") {
+            this.#game.computerAttack();
+            this.#game.switchTurn();
+            return this.refresh();
+        }
 
         const left = document.getElementById("left");
         const middle = document.getElementById("middle");
