@@ -30,8 +30,14 @@ export class Gameboard {
 
         const ship = this.ships.find((ship) => {
             let endCoordinates = ship.endCoordinates();
-            return x >= ship.x && x <= endCoordinates[0] && 
-                   y >= ship.y && y <= endCoordinates[1];
+            let minX = Math.min(ship.x, endCoordinates[0]);
+            let maxX = Math.max(ship.x, endCoordinates[0]);
+
+            let minY = Math.min(ship.y, endCoordinates[1]);
+            let maxY = Math.max(ship.y, endCoordinates[1]);
+
+            return x >= minX && x <= maxX && 
+                   y >= minY && y <= maxY;
         })
 
         if (ship) {

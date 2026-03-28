@@ -16,6 +16,10 @@ export class Player {
         return this.gameboard.receiveAttack(x, y);
     }
 
+    hasLost() {
+        return this.gameboard.allShipsSunk();
+    }
+
     get ships() {
         return this.gameboard.ships
     }
@@ -24,18 +28,11 @@ export class Player {
         return this.#type
     }
 
-    get shots() {
-        const successfulShots = this.gameboard.successfulShots.map((shot) => ({
-            success: true,
-            x: shot[0],
-            y: shot[1]
-        }));
-        const missedShots = this.gameboard.missedShots.map((shot) => ({
-            success: false,
-            x: shot[0],
-            y: shot[1]
-        }));
+    get missedShots() {
+        return this.gameboard.missedShots
+    }
 
-        return successfulShots.concat(missedShots);
+    get successfulShots() {
+        return this.gameboard.successfulShots
     }
 }

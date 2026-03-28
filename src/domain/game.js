@@ -29,6 +29,16 @@ export class Game {
         this.#turn = this.#turn === 0 ? 1 : 0;
     }
 
+    isOver() {
+        if (this.players[0].hasLost()) {
+            return 1
+        } else if (this.players[1].hasLost()) {
+            return 0
+        } else {
+            return null
+        }
+    }
+
     get turn() {
         return this.#turn
     }

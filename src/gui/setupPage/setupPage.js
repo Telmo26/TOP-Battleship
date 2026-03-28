@@ -1,52 +1,65 @@
-import { createGameboard } from "../gameboard/gameboard.js";
 import "./style.css"
 
-export function setupPage(player) {
-    const gameboard = createGameboard(player);
+let selectedShip = null;
 
+export function setupPage() {
     const ships = document.createElement("div");
-    ships.classList.add("ships");
-    
-    const carriers = document.createElement("div");
+    ships.id = "ships";
 
     const carrier = document.createElement("div");
+    carrier.id = "carrier";
     carrier.classList.add("ship", "carrier");
-    carrier.draggable = true;
+    carrier.length = 5;
 
-    carriers.appendChild(carrier);
+    const battleship = document.createElement("div");
+    battleship.id = "battleship";
+    battleship.classList.add("ship", "battleship")
+    battleship.length = 4;
 
-    const battleships = document.createElement("div");
-    for (let i = 0 ; i < 2 ; i++) {
-        const battleship = document.createElement("div");
-        battleship.classList.add("ship", "battleship");
-        battleship.draggable = true;
-        battleships.appendChild(battleship);
+    const destroyer = document.createElement("div");
+    destroyer.id = "destroyer";
+    destroyer.classList.add("ship", "destroyer");
+    destroyer.length = 3;
+
+    const submarine = document.createElement("div");
+    submarine.id = "submmarine";
+    submarine.classList.add("ship", "submarine");
+    submarine.length = 3;
+
+    const patrolBoat = document.createElement("div");
+    patrolBoat.id = "patrol-boat";
+    patrolBoat.classList.add("ship", "patrol-boat");
+    patrolBoat.length = 2
+
+    const shipList = [carrier, battleship, destroyer, submarine, patrolBoat]
+
+    for (let ship of shipList) {
+        ship.draggable = true;
+        ship.addEventListener("dragstart", function(e) {
+            const startX = e.offsetX;
+            const startY = e.offsetY;
+
+            e.dataTransfer.setData("text/plain", JSON.stringify({
+                id: this.id,
+                startX,
+                startY
+            }));
+        })
+
+        ship.addEventListener("click", (e) => {
+            e.stopPropagation();
+
+            selectedShip?.classList.remove("selected");
+
+            selectedShip = ship;
+            ship.classList.add("selected");
+        })
+
+        ship.addEventListener("drop", (e) => e.stopPropagation())
+
+        ship.setAttribute("orientation", "right");
     }
 
-    const destroyers = document.createElement("div");
-    for (let i = 0 ; i < 3 ; i++) {
-        const destroyer = document.createElement("div");
-        destroyer.classList.add("ship", "destroyer");
-        destroyer.draggable = true;
-        destroyers.appendChild(destroyer);
-    }
-
-    const submarines = document.createElement("div");
-    for (let i = 0 ; i < 4 ; i++) {
-        const submarine = document.createElement("div");
-        submarine.classList.add("ship", "submarine");
-        submarine.draggable = true;
-        submarines.appendChild(submarine);
-    }
-
-    const patrolBoats = document.createElement("div");
-    for (let i = 0 ; i < 5 ; i++) {
-        const patrolBoat = document.createElement("div");
-        patrolBoat.classList.add("ship", "patrol-boat");
-        patrolBoat.draggable = true;
-        patrolBoats.appendChild(patrolBoat);
-    }
-
-    ships.append(carriers, battleships, destroyers, submarines, patrolBoats);
-    return [gameboard, ships]
+    ships.append(...shipList);
+    return ships
 }

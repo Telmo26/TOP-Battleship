@@ -1,14 +1,21 @@
 import { Game } from "../domain/game.js";
-import { createGameboard, hiddenGameboard } from "./gameboard/gameboard.js";
+import { DOMGameboard, hiddenGameboard } from "./domGameboard/domGameboard.js";
 import { setupPage } from "./setupPage/setupPage.js";
 import { startPage } from "./startPage/startPage.js";
 
 export const DOMController = new class {
     #game;
     #step = "settings";
-    #playerSetup = 0;
+    #playerIndex = 0;
+    #playerBoards = [];
+    #winner;
 
     refresh() {
+        if (this.#game && this.#step === "game" && this.#game.isOver() !== null) {
+            this.#winner = this.#game.isOver();
+            this.#step = "gameOver";
+        }
+
         switch (this.#step) {
             case "settings":
                 this.#displaySettings();
@@ -19,16 +26,23 @@ export const DOMController = new class {
             case "game":
                 this.#displayGame()
                 break;
+            case "gameOver":
+                this.#displayGame();
+                this.#gameOver();
+                break;
         }
     }
 
     #displaySettings() {
         const content = document.getElementById("content");
         content.innerHTML = ""
-        content.classList.add("selection");
+        content.classList = ["selection"];
 
         const selector = startPage((player1, player2) => {
             this.#game = new Game(player1, player2);
+            for (let player of this.#game.players) {
+                this.#playerBoards.push(new DOMGameboard(player))
+            }
             this.#step = "setup";
             this.refresh();
         });
@@ -37,18 +51,38 @@ export const DOMController = new class {
     }
 
     #displaySetup() {
+        if (this.#playerIndex === 2) {
+            this.#playerIndex = 0;
+            this.#step = "game";
+            return this.refresh();
+        }
+
         const setup = (player, content) => {
             if (player.type === "computer") {
-                this.#playerSetup += 1;
-                this.refresh();
+                this.#playerIndex += 1;
+                return this.refresh();
             } else {
                 const header = document.createElement("h1");
-                header.textContent = `Setting up player ${this.#playerSetup+1}`;
+                header.textContent = `Setting up player ${this.#playerIndex+1}`;
 
                 const button = document.createElement("button");
-                button.textContent = "Start";
+                button.textContent = "Next";
 
-                const [board, ships] = setupPage(player)
+                const playerBoard = this.#playerBoards[this.#playerIndex];
+
+                button.addEventListener("click", (e) => {
+                    const ships = document.getElementById("ships");
+                    if (ships.children.length === 0) {
+                        this.#playerIndex += 1;
+                        playerBoard.startGame();
+                        this.refresh();
+                    } else {
+                        alert("Please position every ship on the board");
+                    }
+                })
+
+                const board = playerBoard.render();
+                const ships = setupPage(player);
 
                 content.append(header, button, board, ships);
             }
@@ -58,13 +92,8 @@ export const DOMController = new class {
         content.innerHTML = "";
         content.classList = ["setup"];
 
-        const player = this.#game.players[this.#playerSetup];
-        setup(player, content);
-
-        if (this.#playerSetup === 2) {
-            this.#playerSetup = 0;
-            this.#step = "game";
-        }
+        const player = this.#game.players[this.#playerIndex];
+        return setup(player, content);
     }
 
     #displayGame() {
@@ -78,7 +107,7 @@ export const DOMController = new class {
         
         const turn = this.#game.turn;
         const nextTurn = (turn + 1) % 2;
-        const player = this.#game.players[turn];
+        const playerBoard = this.#playerBoards[turn];
         const opponent = this.#game.players[nextTurn];
 
         const left = document.getElementById("left");
@@ -100,12 +129,37 @@ export const DOMController = new class {
         const activeDiv = turn === 0 ? left : right;
         const inactiveDiv = turn === 0 ? right : left;
 
-        activeDiv.appendChild(createGameboard(player));
+        activeDiv.appendChild(playerBoard.render());
         inactiveDiv.appendChild(hiddenGameboard(opponent, (x, y) => {
             if (this.#game.attack(x, y)) {
                 this.#game.switchTurn();
                 this.refresh();
             }
         }));
+    }
+
+    #gameOver() {
+        const content = document.getElementById("content");
+        const dialog = document.createElement("dialog");
+
+        const title = document.createElement("h1");
+        title.textContent = `Game Over! Player ${this.#winner+1} won!`
+
+        const restart = document.createElement("button");
+        restart.textContent = "Restart the game";
+
+        restart.addEventListener("click", (e) => {
+            this.#game = undefined;
+            this.#step = "settings";
+            this.#playerIndex = 0;
+            this.#playerBoards = [];
+            this.#winner = undefined;
+            this.refresh();
+        })
+
+        dialog.append(title, restart);
+
+        content.appendChild(dialog);
+        dialog.showModal();
     }
 }
