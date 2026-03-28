@@ -1,0 +1,30 @@
+dialog {
+    padding: 2vh;
+    margin: auto;
+    border: none;
+    border-radius: 2rem;
+
+    color: white;
+    background-color: var(--main-blue);
+
+    display: grid;
+    gap: 2vh;
+    place-items: center;
+
+    box-shadow: var(--big-shadow);
+}
+
+dialog button {
+    border: none;
+    color: white;
+    background-color: var(--light-blue);
+    padding: .5rem 1rem;
+
+    font-size: larger;
+    border-radius: 2rem;
+    box-shadow: var(--light-shadow);
+}
+
+dialog button:active {
+    background-color: darkblue;
+}

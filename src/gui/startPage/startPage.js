@@ -6,8 +6,8 @@ export function startPage(startCallback) {
 
     const form = document.createElement("form");
     form.innerHTML = `
-    <h3>Player 1</h3>
-    <h3>Player 2</h3>
+    <h2>Player 1</h2>
+    <h2>Player 2</h2>
     <div>
         <label for="player1-human">Human</label>
         <input type="radio" id="player1-human" name="player1-type" value="human" checked="checked">

@@ -18,7 +18,7 @@ export class DOMGameboard {
                 const x = Number(boat.dataset.x);
                 const y = Number(boat.dataset.y);
                 const orientation = boat.dataset.orientation;
-                const length = boat.dataset.length;
+                const length = Number(boat.dataset.length);
                 this.#player.addShip(x, y, orientation, length);
             }
         }
@@ -27,9 +27,6 @@ export class DOMGameboard {
     render() {
         const gameboard = document.createElement("div");
         gameboard.classList.add("gameboard");
-
-        console.log(this.#pendingShips);
-        console.log(this.#player.ships);
 
         for (let ship of this.#player.ships) {
             const x = ship.x;
@@ -74,8 +71,6 @@ export class DOMGameboard {
             el.dataset.x = x.toString();
             el.dataset.y = y.toString();
 
-            console.log(x, y);
-
             const newShip = new Ship(x, y, orientation, length);
             const [valid, gridArea] = computePosition(newShip);
 
@@ -93,14 +88,12 @@ export class DOMGameboard {
                 this.#pendingShips.set(x * 10 + y, el);
                 gameboard.appendChild(el);
             } 
-
-            console.log(this.#pendingShips);
         })
 
         document.addEventListener("keydown", (e) => {
             if (e.key.toLowerCase() !== "r") return;
             const selectedShip = document.querySelector(".selected");
-            if (!selectedShip) return;
+            if (!selectedShip || !gameboard.contains(selectedShip)) return;
 
             const x = Number(selectedShip.dataset.x);
             const y = Number(selectedShip.dataset.y);
@@ -125,8 +118,6 @@ export class DOMGameboard {
                     }
                 }
                 this.#pendingShips.set(x * 10 + y, selectedShip);
-
-                this.#pendingShips[10*x + y] = selectedShip;
             } else {
                 selectedShip.dataset.orientation = orientation;
             };
@@ -155,7 +146,7 @@ export class DOMGameboard {
                 const x = ship.x;
                 const y = ship.y;
 
-                let shipDiv = this.#pendingShips[x * 10 + y];
+                let shipDiv = this.#pendingShips.get(x * 10 + y);
                 shipDiv.classList.add("sunk");
 
                 const [_, gridArea] = computePosition(ship);
@@ -181,7 +172,7 @@ export class DOMGameboard {
             const x = ship.x;
             const y = ship.y;
 
-            let shipDiv = this.#pendingShips[x * 10 + y];
+            let shipDiv = this.#pendingShips.get(x * 10 + y);
             if (!shipDiv) {
                 shipDiv = document.createElement("div");
                 switch (ship.length) {
@@ -199,7 +190,7 @@ export class DOMGameboard {
                         break;
                 };
                 shipDiv.dataset.orientation = ship.orientation;
-                this.#pendingShips[x * 10 + y] = shipDiv;
+                this.#pendingShips.set(x * 10 + y, shipDiv);
             }
 
             const [_, gridArea] = computePosition(ship);

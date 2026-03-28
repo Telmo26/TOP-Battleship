@@ -23,10 +23,14 @@
     font-size: 1.7rem;
     border: none;
     padding: 0.5rem 1rem;
-    background-color: var(--main-blue);
+    background-color: var(--light-blue);
     color: white;
     border-radius: 2rem;
     box-shadow: var(--big-shadow);
+}
+
+#setup-container > button:active {
+    background-color: darkblue;
 }
 
 #ships {

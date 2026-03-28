@@ -3,6 +3,8 @@ import { DOMGameboard, hiddenGameboard } from "./domGameboard/domGameboard.js";
 import { setupPage } from "./setupPage/setupPage.js";
 import { startPage } from "./startPage/startPage.js";
 
+import "./style.css";
+
 export const DOMController = new class {
     #game;
     #step = "settings";
@@ -144,13 +146,52 @@ export const DOMController = new class {
         const activeBoard = playerBoard.render();
         const inactiveBoard = opponentBoard.renderHidden((x, y) => {
             if (this.#game.attack(x, y)) {
-                this.#game.switchTurn();
-                this.refresh();
+                this.#switchTurn();
             }
         });
 
         if (turn === 0) gameContainer.append(activeBoard, inactiveBoard)
         else gameContainer.append(inactiveBoard, activeBoard)
+    }
+
+    #switchTurn() {
+        const previousTurn = this.#game.turn;
+        this.#game.switchTurn();
+        const nextTurn = this.#game.turn;
+
+        const currentPlayerBoard = this.#playerBoards[previousTurn];
+        const nextPlayerBoard = this.#playerBoards[nextTurn];
+        const gameContainer = document.getElementById('game-container');
+
+        gameContainer.replaceChild(currentPlayerBoard.renderHidden((x, y) => {}), gameContainer.children[2 + previousTurn]);
+        gameContainer.replaceChild(nextPlayerBoard.renderHidden((x, y) => {}), gameContainer.children[2 + nextTurn]);
+
+        const nextPlayer = this.#game.players[nextTurn];
+
+        if (nextPlayer.type === "computer") {
+            return this.refresh();
+        }
+
+        const content = document.getElementById("content");
+
+        const dialog = document.createElement("dialog");
+        dialog.id = "player-change";
+
+        const title = document.createElement("h1");
+        title.textContent = `It is now player ${nextTurn+1}'s turn`;
+
+        const switchButton = document.createElement("button");
+        switchButton.textContent = "Next Turn";
+
+        switchButton.addEventListener('click', () => {
+            dialog.close();
+            this.refresh();
+        })
+        
+        dialog.append(title, switchButton)
+        content.appendChild(dialog);
+
+        dialog.showModal();
     }
 
     #gameOver() {
@@ -163,13 +204,8 @@ export const DOMController = new class {
         const restart = document.createElement("button");
         restart.textContent = "Restart the game";
 
-        restart.addEventListener("click", (e) => {
-            this.#game = undefined;
-            this.#step = "settings";
-            this.#playerIndex = 0;
-            this.#playerBoards = [];
-            this.#winner = undefined;
-            this.refresh();
+        restart.addEventListener("click", () => {
+            location.reload();
         })
 
         dialog.append(title, restart);
